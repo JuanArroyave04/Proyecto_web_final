@@ -1,0 +1,39 @@
+
+> semana16-entrega-incremental-final-pro@1.0.0 check
+> node scripts/check-project.js
+
+Revision de entrega Semana 16
+
+OK  README.md
+OK  README_ENTREGA.md
+OK  package.json
+OK  db.json
+OK  index.html
+OK  src/css/styles.css
+OK  src/js/app.js
+OK  src/js/api.js
+OK  src/js/validaciones.js
+OK  src/js/dashboard.js
+OK  src/js/entregaFinal.js
+OK  src/js/informePdf.js
+OK  docs/01-guion-exposicion.md
+OK  docs/02-decisiones-tecnicas.md
+OK  docs/03-plan-mejora-continua.md
+OK  docs/04-checklist-final.md
+OK  docs/05-informe-incremento.md
+OK  docs/08-rubrica.md
+OK  evidencias/proyecto-funcionando
+OK  evidencias/consola
+OK  evidencias/json-server
+OK  evidencias/responsive
+OK  evidencias/incremento
+OK  evidencias/informe-final
+OK  evidencias/exposicion
+
+Sugerencias:
+- Ejecuta npm run start antes de tomar evidencias.
+- Completa README_ENTREGA.md y los documentos en docs/.
+- Guarda capturas en las carpetas de evidencias correspondientes.
+- Revisa las evidencias y documentos finales en docs/ y evidencias/.
+
+Resultado: estructura minima completa. Aun debes revisar el contenido y las evidencias.

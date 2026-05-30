@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Proyecto final Semana 16: exposicion tecnica, argumentacion de decisiones, validacion con JSON Server y mejora continua." />
+    <title>Feria Rural Digital Pro | Semana 16</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top app-navbar shadow-sm" aria-label="Navegacion principal">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#inicio">
+          <span class="brand-mark"><i class="bi bi-flower1"></i></span>
+          <span>Feria Rural Digital Pro</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#registro">Registro</a></li>
+            <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="#entrega-final">Entrega final</a></li>
+            <li class="nav-item"><a class="nav-link" href="#decisiones">Decisiones</a></li>
+            <li class="nav-item"><a class="nav-link" href="#exposicion">Exposicion</a></li>
+            <li class="nav-item"><a class="nav-link nav-pill" href="#mejora">Mejora continua</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header id="inicio" class="hero-section text-white">
+      <div class="container py-5">
+        <div class="row align-items-center g-5 py-lg-4">
+          <div class="col-lg-6">
+            <span class="badge hero-badge mb-3">Semana 16 - Entrega incremental final</span>
+            <h1 class="display-5 fw-bold hero-title">Proyecto web final documentado, validado y listo para exposicion tecnica</h1>
+            <p class="lead hero-copy">Aplicacion web para registrar visitantes de una feria rural, demostrar validaciones, trabajar con JSON Server, explicar decisiones tecnicas y presentar un plan de mejora continua.</p>
+            <div class="student-card mb-4" aria-label="Datos del equipo">
+              <strong>Equipo:</strong> Juan Esteban Rendon Arroyave y Jeronimo Roman<br />
+              <strong>Grupo:</strong> Mañana <span class="mx-2">|</span> <strong>Fecha:</strong> 30/05/2026
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#registro" class="btn btn-light btn-lg"><i class="bi bi-play-circle me-2"></i>Probar proyecto</a>
+              <a href="#exposicion" class="btn btn-outline-light btn-lg"><i class="bi bi-mic me-2"></i>Preparar exposicion</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <figure class="hero-media mb-0">
+              <img src="/assets/img/feria-rural-digital.svg" alt="Panel digital de feria rural con indicadores, comunidad y tecnologia educativa" class="img-fluid" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="container py-5" id="registro">
+        <div class="section-heading text-center mx-auto mb-4">
+          <span class="section-kicker">Modulo funcional</span>
+          <h2 class="fw-bold">Registro de visitantes con validaciones y persistencia en JSON Server</h2>
+          <p class="text-muted mb-0">Este modulo demuestra CRUD, validacion de datos, control de duplicados, busqueda, filtros y exportacion de registros.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="card app-card h-100">
+              <div class="card-body p-4">
+                <h3 class="h4 fw-bold"><i class="bi bi-person-plus text-success me-2"></i>Formulario de visitante</h3>
+                <p class="text-muted">Completa los datos. El sistema valida antes de guardar y evita duplicados por correo o telefono.</p>
+                <form id="formVisitante" novalidate>
+                  <input type="hidden" id="visitanteId" />
+                  <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre completo</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ejemplo: Maria Perez" autocomplete="name" />
+                    <div class="invalid-feedback" id="errorNombre"></div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="correo" class="form-label">Correo electronico</label>
+                    <input type="email" class="form-control" id="correo" name="correo" placeholder="nombre@correo.com" autocomplete="email" />
+                    <div class="invalid-feedback" id="errorCorreo"></div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="telefono" class="form-label">Telefono</label>
+                    <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Ejemplo: 3001234567" maxlength="10" inputmode="numeric" autocomplete="tel" />
+                    <div class="form-text">Debe tener exactamente 10 digitos. Ejemplo: 3001234567.</div>
+                    <div class="invalid-feedback" id="errorTelefono"></div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="municipio" class="form-label">Municipio o vereda</label>
+                    <input type="text" class="form-control" id="municipio" name="municipio" placeholder="Ejemplo: Santa Barbara" />
+                    <div class="invalid-feedback" id="errorMunicipio"></div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="interes" class="form-label">Interes principal</label>
+                    <select class="form-select" id="interes" name="interes">
+                      <option value="">Selecciona una opcion</option>
+                      <option>Productos agricolas</option>
+                      <option>Talleres comunitarios</option>
+                      <option>Emprendimientos rurales</option>
+                      <option>Actividades escolares</option>
+                    </select>
+                    <div class="invalid-feedback" id="errorInteres"></div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="comentario" class="form-label">Comentario</label>
+                    <textarea class="form-control" id="comentario" name="comentario" rows="3" placeholder="Describe el interes del visitante"></textarea>
+                    <div class="form-text"><span id="contadorComentario">0</span>/180 caracteres recomendados.</div>
+                    <div class="invalid-feedback" id="errorComentario"></div>
+                  </div>
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="consentimiento" />
+                    <label class="form-check-label" for="consentimiento">Confirmo que los datos seran usados solo para la gestion de la feria.</label>
+                    <div class="invalid-feedback d-block" id="errorConsentimiento"></div>
+                  </div>
+                  <div class="d-grid gap-2 d-sm-flex">
+                    <button id="btnGuardarVisitante" class="btn btn-success flex-fill" type="submit"><i class="bi bi-save me-2"></i>Guardar visitante</button>
+                    <button id="btnCancelarEdicion" class="btn btn-outline-secondary flex-fill d-none" type="button">Cancelar edicion</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="card app-card h-100">
+              <div class="card-body p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div>
+                    <h3 class="h4 fw-bold mb-1"><i class="bi bi-table text-success me-2"></i>Registros guardados</h3>
+                    <p class="text-muted mb-0">Datos consultados desde <code>db.json</code>.</p>
+                  </div>
+                  <button id="btnRecargarVisitantes" class="btn btn-outline-success btn-sm"><i class="bi bi-arrow-clockwise me-1"></i>Recargar</button>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-md-7">
+                    <label for="buscadorVisitantes" class="visually-hidden">Buscar visitantes</label>
+                    <input id="buscadorVisitantes" class="form-control" placeholder="Buscar por nombre, correo, telefono o municipio" />
+                  </div>
+                  <div class="col-md-5">
+                    <label for="filtroInteres" class="visually-hidden">Filtrar por interes</label>
+                    <select id="filtroInteres" class="form-select">
+                      <option value="">Todos los intereses</option>
+                      <option>Productos agricolas</option>
+                      <option>Talleres comunitarios</option>
+                      <option>Emprendimientos rurales</option>
+                      <option>Actividades escolares</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <button id="btnExportarCsv" class="btn btn-outline-success btn-sm"><i class="bi bi-filetype-csv me-1"></i>Exportar CSV</button>
+                  <button id="btnExportarJson" class="btn btn-outline-success btn-sm"><i class="bi bi-filetype-json me-1"></i>Exportar JSON</button>
+                </div>
+                <div class="table-responsive table-shell">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Visitante</th>
+                        <th>Interes</th>
+                        <th>Contacto</th>
+                        <th>Municipio</th>
+                        <th class="text-end">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tablaVisitantes"></tbody>
+                  </table>
+                </div>
+                <p id="resumenVisitantes" class="small text-muted mt-3 mb-0" aria-live="polite">Cargando registros...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface-section py-5" id="dashboard">
+        <div class="container">
+          <div class="row g-4 align-items-stretch">
+            <div class="col-lg-4">
+              <div class="card app-card h-100">
+                <div class="card-body p-4">
+                  <h2 class="h4 fw-bold"><i class="bi bi-speedometer2 text-success me-2"></i>Dashboard</h2>
+                  <p class="text-muted">Indicadores listos para explicar en la exposicion final.</p>
+                  <div class="row g-3" id="indicadoresDashboard"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="card app-card h-100">
+                <div class="card-body p-4">
+                  <h3 class="h5 fw-bold">Intereses registrados</h3>
+                  <canvas id="graficoIntereses" height="120" aria-label="Grafico de intereses registrados" role="img"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container py-5" id="entrega-final">
+        <div class="section-heading text-center mx-auto mb-4">
+          <span class="section-kicker">Control academico</span>
+          <h2 class="fw-bold">Entrega final y documentacion</h2>
+          <p class="text-muted">Registra estado, checklist, evidencias y responsables para demostrar trazabilidad.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card app-card h-100">
+              <div class="card-body p-4">
+                <h3 class="h4 fw-bold"><i class="bi bi-clipboard2-check text-success me-2"></i>Estado de entrega final</h3>
+                <form id="formEntregaFinal" class="mt-3">
+                  <div class="mb-3">
+                    <label for="versionProyecto" class="form-label">Version</label>
+                    <input class="form-control" id="versionProyecto" placeholder="Ejemplo: 1.0 final" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="estadoProyecto" class="form-label">Estado</label>
+                    <select class="form-select" id="estadoProyecto">
+                      <option>En revision</option>
+                      <option>Listo para exposicion</option>
+                      <option>Pendiente por corregir</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label for="responsableProyecto" class="form-label">Responsable</label>
+                    <input class="form-control" id="responsableProyecto" placeholder="Nombre o equipo" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="observacionesProyecto" class="form-label">Observaciones</label>
+                    <textarea class="form-control" id="observacionesProyecto" rows="3"></textarea>
+                  </div>
+                  <button class="btn btn-success w-100" type="submit">Guardar estado final</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="card app-card h-100">
+              <div class="card-body p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div>
+                    <h3 class="h4 fw-bold"><i class="bi bi-list-check text-success me-2"></i>Checklist interactivo</h3>
+                    <p class="text-muted mb-0">Marca requisitos, escribe evidencias y guarda. Luego toma captura.</p>
+                  </div>
+                  <button id="btnGuardarChecklist" class="btn btn-success btn-sm">Guardar checklist</button>
+                </div>
+                <div id="listaChecklist" class="vstack gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface-section py-5" id="decisiones">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="card app-card h-100">
+                <div class="card-body p-4">
+                  <h2 class="h4 fw-bold"><i class="bi bi-diagram-3 text-success me-2"></i>Decisiones tecnicas</h2>
+                  <p class="text-muted">Registra decisiones que puedas defender en tu exposicion.</p>
+                  <form id="formDecision">
+                    <div class="mb-3">
+                      <label for="decision" class="form-label">Decision</label>
+                      <input class="form-control" id="decision" placeholder="Ejemplo: usar Chart.js" />
+                    </div>
+                    <div class="mb-3">
+                      <label for="justificacion" class="form-label">Justificacion</label>
+                      <textarea class="form-control" id="justificacion" rows="3" placeholder="Por que tomaste esta decision?"></textarea>
+                    </div>
+                    <div class="mb-3">
+                      <label for="beneficio" class="form-label">Beneficio</label>
+                      <textarea class="form-control" id="beneficio" rows="2" placeholder="Como mejora el proyecto?"></textarea>
+                    </div>
+                    <button class="btn btn-success w-100" type="submit">Guardar decision</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="card app-card h-100">
+                <div class="card-body p-4">
+                  <h3 class="h5 fw-bold">Decisiones registradas</h3>
+                  <div id="listaDecisiones" class="row g-3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container py-5" id="mejora">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="card app-card h-100">
+              <div class="card-body p-4">
+                <h2 class="h4 fw-bold"><i class="bi bi-arrow-up-right-circle text-success me-2"></i>Mejora continua</h2>
+                <p class="text-muted">Propone mejoras futuras con prioridad y forma de implementacion.</p>
+                <form id="formMejora">
+                  <div class="mb-3">
+                    <label for="tituloMejora" class="form-label">Mejora propuesta</label>
+                    <input class="form-control" id="tituloMejora" placeholder="Ejemplo: agregar autenticacion" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="problemaMejora" class="form-label">Problema que resuelve</label>
+                    <textarea class="form-control" id="problemaMejora" rows="2"></textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label for="prioridadMejora" class="form-label">Prioridad</label>
+                    <select class="form-select" id="prioridadMejora">
+                      <option>Alta</option>
+                      <option>Media</option>
+                      <option>Baja</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label for="implementacionMejora" class="form-label">Como se implementaria</label>
+                    <textarea class="form-control" id="implementacionMejora" rows="3"></textarea>
+                  </div>
+                  <button class="btn btn-success w-100" type="submit">Guardar mejora</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="card app-card h-100">
+              <div class="card-body p-4">
+                <h3 class="h5 fw-bold">Plan de mejora registrado</h3>
+                <div id="listaMejoras" class="vstack gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="exposition-section text-white py-5" id="exposicion">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+              <span class="section-kicker light">Defensa tecnica</span>
+              <h2 class="fw-bold"><i class="bi bi-mic me-2"></i>Modo exposicion</h2>
+              <p class="lead">Usa esta guia para ordenar tu presentacion final. No improvises: demuestra, argumenta y concluye.</p>
+              <ol class="exposition-steps">
+                <li>Presenta el nombre del proyecto y el problema que resuelve.</li>
+                <li>Explica el publico objetivo y la necesidad atendida.</li>
+                <li>Menciona tecnologias utilizadas y por que fueron utiles.</li>
+                <li>Demuestra formulario, registros, dashboard y JSON Server.</li>
+                <li>Muestra evidencias de pruebas y consola.</li>
+                <li>Argumenta tres decisiones tecnicas importantes.</li>
+                <li>Presenta tu plan de mejora continua.</li>
+              </ol>
+            </div>
+            <div class="col-lg-6">
+              <div class="card text-dark app-card">
+                <div class="card-body p-4">
+                  <h3 class="h5 fw-bold">Preguntas de defensa</h3>
+                  <div id="preguntasDefensa" class="vstack gap-2"></div>
+                  <button id="btnGenerarPdf" class="btn btn-success mt-3 w-100"><i class="bi bi-file-earmark-pdf me-2"></i>Generar informe final PDF</button>
+                  <p class="small text-muted mt-2 mb-0">Genera el PDF y guarda evidencia en <code>evidencias/informe-final</code>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container py-5" id="informeFinal">
+        <div class="card app-card">
+          <div class="card-body p-4">
+            <h2 class="h4 fw-bold"><i class="bi bi-file-text text-success me-2"></i>Resumen para informe final</h2>
+            <p class="text-muted">Esta seccion se usa para generar un resumen descargable.</p>
+            <div id="resumenInforme" class="row g-3"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer text-white py-4">
+      <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+        <p class="mb-0">Semana 16 - Proyecto final, exposicion tecnica y mejora continua.</p>
+        <p class="mb-0 small">Entrega: ZIP + evidencias + documentos completos.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/app.js"></script>
+  </body>
+</html>

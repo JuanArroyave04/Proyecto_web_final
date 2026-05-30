@@ -1,0 +1,232 @@
+{
+  "visitantes": [
+    {
+      "id": "v001",
+      "nombre": "Ana Martinez",
+      "correo": "ana@example.com",
+      "telefono": "3001234567",
+      "interes": "Productos agricolas",
+      "comentario": "Desea conocer el catalogo de la feria.",
+      "creadoEn": "2026-06-01T09:00:00.000Z",
+      "municipio": "Santa Barbara",
+      "consentimiento": true
+    },
+    {
+      "id": "v002",
+      "nombre": "Luis Gomez",
+      "correo": "luis@example.com",
+      "telefono": "3119876543",
+      "interes": "Talleres comunitarios",
+      "comentario": "Pregunta por horarios de capacitacion.",
+      "creadoEn": "2026-06-01T10:00:00.000Z",
+      "municipio": "Santa Barbara",
+      "consentimiento": true
+    },
+    {
+      "id": "v003",
+      "nombre": "Juan Esteban Rendon",
+      "correo": "juan.esteban@example.com",
+      "telefono": "3004567890",
+      "municipio": "Santa Barbara",
+      "interes": "Emprendimientos rurales",
+      "comentario": "Interesado en validar el flujo final del proyecto.",
+      "consentimiento": true,
+      "creadoEn": "2026-05-30T08:30:00.000Z"
+    },
+    {
+      "id": "lhb1Lnj36Nc",
+      "nombre": "laura gomez",
+      "correo": "estudiante@correo.com",
+      "telefono": "3578645515",
+      "municipio": "santa elena",
+      "interes": "Productos agricolas",
+      "comentario": "fue un trabajo hermoso",
+      "consentimiento": true,
+      "creadoEn": "2026-05-30T23:06:14.991Z",
+      "actualizadoEn": "2026-05-30T23:06:14.991Z"
+    }
+  ],
+  "mejoras": [
+    {
+      "id": "m001",
+      "titulo": "Mejorar accesibilidad de formularios",
+      "problema": "Algunos campos necesitan ayudas mas claras para el usuario.",
+      "prioridad": "Alta",
+      "implementacion": "Agregar textos de ayuda, labels y mensajes de error especificos.",
+      "estado": "Pendiente",
+      "creadoEn": "2026-06-01T11:00:00.000Z"
+    },
+    {
+      "id": "m002",
+      "titulo": "Exportar registros",
+      "problema": "La comunidad podria necesitar descargar los registros en un archivo.",
+      "prioridad": "Media",
+      "implementacion": "Crear un boton para descargar CSV o PDF.",
+      "estado": "En analisis",
+      "creadoEn": "2026-06-01T11:10:00.000Z"
+    },
+    {
+      "id": "m003",
+      "titulo": "Agregar autenticacion de usuarios",
+      "problema": "Actualmente cualquier persona con acceso local podria modificar registros.",
+      "prioridad": "Alta",
+      "implementacion": "Crear login y roles para estudiante, docente o administrador usando Firebase o un backend propio.",
+      "estado": "Futuro",
+      "creadoEn": "2026-05-30T10:30:00.000Z"
+    },
+    {
+      "id": "m004",
+      "titulo": "Migrar a base de datos real",
+      "problema": "JSON Server es adecuado para practica, pero no para produccion.",
+      "prioridad": "Alta",
+      "implementacion": "Conectar una API backend con SQLite, PostgreSQL, Firebase o Supabase.",
+      "estado": "Futuro",
+      "creadoEn": "2026-05-30T10:35:00.000Z"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c001",
+      "requisito": "El proyecto ejecuta con npm run start",
+      "cumple": true,
+      "evidencia": "evidencias/proyecto-funcionando/01-proyecto-funcionando.png"
+    },
+    {
+      "id": "c002",
+      "requisito": "JSON Server funciona en http://localhost:3001",
+      "cumple": true,
+      "evidencia": "evidencias/json-server/02-json-server-visitantes.png"
+    },
+    {
+      "id": "c003",
+      "requisito": "El formulario valida datos antes de guardar",
+      "cumple": true,
+      "evidencia": "evidencias/pruebas/03-validaciones-formulario.png"
+    },
+    {
+      "id": "c004",
+      "requisito": "Los registros se guardan en db.json",
+      "cumple": true,
+      "evidencia": "evidencias/pruebas/04-registros-tabla.png"
+    },
+    {
+      "id": "c005",
+      "requisito": "La consola no muestra errores criticos",
+      "cumple": true,
+      "evidencia": "evidencias/consola/05-verificacion-tecnica.png"
+    },
+    {
+      "id": "c006",
+      "requisito": "El sitio se adapta a vista movil",
+      "cumple": true,
+      "evidencia": "evidencias/responsive/06-vista-movil.png"
+    },
+    {
+      "id": "c007",
+      "requisito": "La exposicion tiene guion y decisiones tecnicas",
+      "cumple": true,
+      "evidencia": "docs/01-guion-exposicion.md"
+    },
+    {
+      "id": "c008",
+      "requisito": "El plan de mejora continua esta diligenciado",
+      "cumple": true,
+      "evidencia": "docs/03-plan-mejora-continua.md"
+    }
+  ],
+  "decisiones": [
+    {
+      "id": "d001",
+      "decision": "Usar JSON Server",
+      "justificacion": "Permite simular una base de datos local sin construir un backend completo.",
+      "beneficio": "Facilita practicar operaciones de registro, consulta y eliminacion de datos.",
+      "creadoEn": "2026-06-01T12:00:00.000Z"
+    },
+    {
+      "id": "d002",
+      "decision": "Separar HTML, CSS y JavaScript",
+      "justificacion": "La separacion mejora el orden del proyecto y facilita ubicar estructura, estilos y logica sin mezclar responsabilidades.",
+      "beneficio": "El codigo queda mas mantenible y puede ser revisado por otro estudiante o docente con mayor claridad.",
+      "creadoEn": "2026-05-30T10:15:00.000Z"
+    },
+    {
+      "id": "d003",
+      "decision": "Aplicar validaciones antes de guardar",
+      "justificacion": "Validar nombre, correo, telefono, municipio, interes, comentario y consentimiento protege la integridad de los datos.",
+      "beneficio": "Evita registros incompletos, duplicados o incoherentes dentro de db.json.",
+      "creadoEn": "2026-05-30T10:20:00.000Z"
+    },
+    {
+      "id": "d004",
+      "decision": "Usar SweetAlert2 para confirmaciones",
+      "justificacion": "Las acciones delicadas como eliminar registros necesitan confirmacion clara para evitar errores de usuario.",
+      "beneficio": "Mejora la experiencia de usuario y reduce eliminaciones accidentales.",
+      "creadoEn": "2026-05-30T10:25:00.000Z"
+    }
+  ],
+  "entregaFinal": [
+    {
+      "id": "e001",
+      "version": "2.0 final documentada",
+      "estado": "Listo para exposicion",
+      "responsable": "Juan Esteban Rendon Arroyave y Jeronimo Roman",
+      "observaciones": "Proyecto validado con JSON Server, documentacion final, evidencias y plan de mejora continua.",
+      "actualizadoEn": "2026-05-30T10:00:00.000Z"
+    }
+  ],
+  "bugs": [
+    {
+      "id": "b001",
+      "titulo": "Validacion de telefono incompleta",
+      "prioridad": "Alta",
+      "estado": "Corregido",
+      "archivo": "src/js/validaciones.js",
+      "correccion": "Se implemento expresion regular /^3\\d{9}$/ para exigir exactamente 10 digitos en telefono colombiano.",
+      "evidencia": "evidencias/pruebas/03-validaciones-formulario.png",
+      "creadoEn": "2026-06-01T13:00:00.000Z"
+    },
+    {
+      "id": "b002",
+      "titulo": "Formulario permitia duplicados",
+      "prioridad": "Alta",
+      "estado": "Corregido",
+      "archivo": "src/js/visitantes.js",
+      "correccion": "Se consulta la API antes de guardar y se bloquea correo o telefono repetido.",
+      "evidencia": "docs/bitacora-validacion-correccion.md",
+      "creadoEn": "2026-05-30T10:40:00.000Z"
+    },
+    {
+      "id": "b003",
+      "titulo": "Interfaz base poco profesional",
+      "prioridad": "Media",
+      "estado": "Corregido",
+      "archivo": "src/css/styles.css",
+      "correccion": "Se rediseño hero, tarjetas, tabla, botones, responsive y estados de foco.",
+      "evidencia": "evidencias/proyecto-funcionando/01-proyecto-funcionando.png",
+      "creadoEn": "2026-05-30T10:45:00.000Z"
+    }
+  ],
+  "preguntasDefensa": [
+    {
+      "id": "p001",
+      "pregunta": "Que problema resuelve tu proyecto web?"
+    },
+    {
+      "id": "p002",
+      "pregunta": "Por que usaste JSON Server en lugar de una base real?"
+    },
+    {
+      "id": "p003",
+      "pregunta": "Que evidencia demuestra que el proyecto funciona?"
+    },
+    {
+      "id": "p004",
+      "pregunta": "Que mejora implementarias en una siguiente version?"
+    },
+    {
+      "id": "p005",
+      "pregunta": "Que decision tecnica fue la mas importante y por que?"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
